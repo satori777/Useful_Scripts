@@ -1,4 +1,22 @@
-"""Monitor Newegg for RTX 5090 GPUs at or below a target price and send push notifications."""
+"""RTX 5090 Newegg Stock Monitor.
+
+This utility polls Newegg's RTX 5090 listings on a fixed interval and sends ntfy push
+notifications for in-stock items priced at or below a configurable threshold.
+
+Quick start:
+1. Install dependencies (run once): pip install cloudscraper requests beautifulsoup4
+2. Configure environment variables before launching the script:
+   - NTFY_TOPIC (required) - ntfy topic name you subscribe to on your phone
+   - NTFY_SERVER (optional) - ntfy base URL, defaults to https://ntfy.sh
+   - NTFY_TITLE / NTFY_PRIORITY / NTFY_TAGS / NTFY_TOKEN (optional) - customise push metadata
+   - PRICE_THRESHOLD (optional) - maximum acceptable price, defaults to 2099.00
+   - CHECK_INTERVAL_SECONDS (optional) - polling frequency (>= 30 seconds)
+   - NEWEGG_MAX_PAGES (optional) - number of result pages to scan
+   - PUSH_DRY_RUN (set to 1) - log notifications without sending them
+3. Start monitoring: python Useful_Scripts/rtx5090_Newegg_stock_monitor.py
+
+Keep the console open to see status updates and hold Ctrl+C to stop.
+"""
 from __future__ import annotations
 
 import os
